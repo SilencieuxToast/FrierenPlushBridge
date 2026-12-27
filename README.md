@@ -1,13 +1,15 @@
 # Frieren Plush Bridge
 
-A Lethal Company V80 compatibility fork of HolographicWings' LethalExpansion for [Nuts' FrierenPlush 1.0.4](https://thunderstore.io/c/lethal-company/p/Nuts/FrierenPlush/). It registers both plushies as random scrap through LethalLib. **The original asset file is required separately.**
+A Lethal Company V80 compatibility fork of HolographicWings' LethalExpansion for [Nuts' FrierenPlush 1.0.4](https://thunderstore.io/c/lethal-company/p/Nuts/FrierenPlush/). It registers both plushies as random scrap through LethalLib.
 
 ## Install on the host and every client
 
-1. Use a new r2modman or Thunderstore profile. Install **FrierenPlushBridge** with its dependencies. If upgrading from a manual bridge install, remove the old `LE-ScrapBridge` folder first, keeping a copy of `nuts.lem`.
-2. [Download the original FrierenPlush ZIP manually](https://thunderstore.io/package/download/Nuts/FrierenPlush/1.0.4/). Extract only `LethalExpansion/Modules/nuts.lem`. Installing the original through the mod manager pulls in the incompatible legacy loader.
-3. In the mod manager, open **Settings → Browse profile folder**. Create `BepInEx/plugins/FrierenAssets` and put `nuts.lem` inside.
-4. Keep **LethalExpansion** and **LethalExpansionCore** disabled. Launch modded.
+1. In r2modman or Thunderstore Mod Manager, install **FrierenPlushBridge** and accept **all dependencies**, including Nuts' FrierenPlush.
+2. Launch modded. No manual download or file copying is needed.
+
+**Compatibility:** The original mod brings in LethalExpansion. BepInEx selects this newer, plush-only fork in its place. A log message about skipping the older version is expected. Use a separate profile if you rely on other legacy LethalExpansion modules, moons or settings. Do not combine with LethalExpansionCore.
+
+**Upgrading:** If the manager didn't add the new dependency during an update, install or enable **Nuts-FrierenPlush** in the same profile. Old manual asset folders still work; the managed copy takes priority.
 
 Look for `Registered Frieren (weight 15)` in `BepInEx/LogOutput.log`. The spawn weights are 15 and 1 across all levels, not percentages. There are no spawn keys or debug buttons.
 

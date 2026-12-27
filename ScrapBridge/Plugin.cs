@@ -8,26 +8,22 @@ using UnityEngine;
 
 namespace ScrapBridge
 {
-    [BepInPlugin("local.le.scrapbridge", "LE Scrap Bridge", "1.2.1")]
+    // FrierenPlush pulls in the original loader. Retain the upstream fork GUID
+    // so BepInEx selects one version instead of running two module loaders.
+    [BepInPlugin("LethalExpansion", "Frieren Plush Bridge (LE fork)", "1.4.0")]
     [BepInDependency("evaisa.lethallib")]
-    [BepInIncompatibility("LethalExpansion")]
     [BepInIncompatibility("com.github.lethalmods.lethalexpansioncore")]
     public sealed class Plugin : BaseUnityPlugin
     {
         private void Awake()
         {
-            string folder = Path.GetDirectoryName(Info.Location);
-            // Keep the user's separately downloaded asset outside manager-owned folders.
-            if (!File.Exists(Path.Combine(folder, "nuts.lem")))
+            string path = BundleLocator.Find(Paths.PluginPath, Path.GetDirectoryName(Info.Location));
+            if (path == null)
             {
-                string assets = Path.Combine(Paths.PluginPath, "FrierenAssets");
-                if (!File.Exists(Path.Combine(assets, "nuts.lem")))
-                {
-                    Logger.LogWarning("Copy nuts.lem from Nuts-FrierenPlush 1.0.4 to " + assets);
-                    return;
-                }
-                folder = assets;
+                Logger.LogWarning("Install or enable Nuts-FrierenPlush 1.0.4 in this profile, then restart.");
+                return;
             }
+            Logger.LogInfo("Loading FrierenPlush from " + path);
             Texture2D texture = new Texture2D(2, 2);
             using (var stream = typeof(Plugin).Assembly.GetManifestResourceStream("scrap.png"))
             using (var reader = new BinaryReader(stream))
@@ -36,7 +32,8 @@ namespace ScrapBridge
             Sprite icon = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height),
                 new Vector2(0.5f, 0.5f));
 
-            AssetBundle bundle = Open(folder, "nuts.lem");
+            AssetBundle bundle = AssetBundle.LoadFromFile(path);
+            if (!bundle) throw new InvalidDataException("Could not load " + path);
             AudioClip[] clips = bundle.LoadAllAssets<AudioClip>();
             // Read scraps directly: the 1.1 manifest predates serializedVersion.
             Scrap[] scraps = bundle.LoadAllAssets<Scrap>();
@@ -49,13 +46,6 @@ namespace ScrapBridge
                 Logger.LogInfo("Registered " + scrap.itemName + " (weight " + scrap.globalSpawnWeight + ")");
             }
             bundle.Unload(false);
-        }
-
-        private static AssetBundle Open(string folder, string file)
-        {
-            AssetBundle bundle = AssetBundle.LoadFromFile(Path.Combine(folder, file));
-            if (!bundle) throw new InvalidDataException("Could not load " + file);
-            return bundle;
         }
 
         private static void Register(Scrap scrap, Sprite icon, AudioClip[] clips)

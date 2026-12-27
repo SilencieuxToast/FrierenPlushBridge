@@ -19,7 +19,7 @@ $refs += 'mscorlib','System','System.Core','netstandard','Assembly-CSharp',
     ForEach-Object { "$managed\$_.dll" }
 $argsRefs = $refs | ForEach-Object { "/reference:$_" }
 & "$env:windir\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:library /nostdlib /noconfig `
-    "/out:$out\ScrapBridge.dll" "/resource:$PSScriptRoot\scrap.png,scrap.png" @argsRefs "$PSScriptRoot\Plugin.cs"
+    "/out:$out\ScrapBridge.dll" "/resource:$PSScriptRoot\scrap.png,scrap.png" @argsRefs "$PSScriptRoot\Plugin.cs" "$PSScriptRoot\BundleLocator.cs"
 if ($LASTEXITCODE) { throw 'Build failed' }
 Copy-Item "$sdk\LethalSDK.dll" $out
 $version = (Get-Content "$PSScriptRoot\manifest.json" -Raw | ConvertFrom-Json).version_number
