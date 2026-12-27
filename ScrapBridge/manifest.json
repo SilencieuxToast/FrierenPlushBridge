@@ -1,0 +1,10 @@
+{
+  "name": "FrierenPlushBridge",
+  "version_number": "1.2.1",
+  "website_url": "https://github.com/SilencieuxToast/FrierenPlushBridge",
+  "description": "V80 compatibility bridge for Nuts' FrierenPlush. Requires a separate nuts.lem download. Adds both plushies to the scrap pool via LethalLib.",
+  "dependencies": [
+    "BepInEx-BepInExPack-5.4.2305",
+    "Evaisa-LethalLib-1.2.0"
+  ]
+}
