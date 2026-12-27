@@ -10,7 +10,7 @@ namespace ScrapBridge
 {
     // FrierenPlush pulls in the original loader. Retain the upstream fork GUID
     // so BepInEx selects one version instead of running two module loaders.
-    [BepInPlugin("LethalExpansion", "Frieren Plush Bridge (LE fork)", "1.4.0")]
+    [BepInPlugin("LethalExpansion", "Frieren Expansion", "1.4.1")]
     [BepInDependency("evaisa.lethallib")]
     [BepInIncompatibility("com.github.lethalmods.lethalexpansioncore")]
     public sealed class Plugin : BaseUnityPlugin

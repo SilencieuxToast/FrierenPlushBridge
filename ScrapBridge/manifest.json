@@ -1,8 +1,8 @@
 {
-  "name": "FrierenPlushBridge",
-  "version_number": "1.4.0",
+  "name": "FrierenExpansion",
+  "version_number": "1.4.1",
   "website_url": "https://github.com/SilencieuxToast/FrierenPlushBridge",
-  "description": "Install with dependencies for both FrierenPlush scraps on V80. Automatically finds Nuts' mod. Plush-only fork replaces the legacy LethalExpansion loader.",
+  "description": "A lightweight expansion that brings Nuts' FrierenPlush to Lethal Company V80. Install with dependencies and play.",
   "dependencies": [
     "BepInEx-BepInExPack-5.4.2305",
     "Evaisa-LethalLib-1.2.0",

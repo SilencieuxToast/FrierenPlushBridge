@@ -22,8 +22,8 @@ $argsRefs = $refs | ForEach-Object { "/reference:$_" }
     "/out:$out\ScrapBridge.dll" "/resource:$PSScriptRoot\scrap.png,scrap.png" @argsRefs "$PSScriptRoot\Plugin.cs" "$PSScriptRoot\BundleLocator.cs"
 if ($LASTEXITCODE) { throw 'Build failed' }
 Copy-Item "$sdk\LethalSDK.dll" $out
-$version = (Get-Content "$PSScriptRoot\manifest.json" -Raw | ConvertFrom-Json).version_number
-$zip = "$PSScriptRoot\bin\FrierenPlushBridge-$version.zip"
+$manifest = Get-Content "$PSScriptRoot\manifest.json" -Raw | ConvertFrom-Json
+$zip = "$PSScriptRoot\bin\$($manifest.name)-$($manifest.version_number).zip"
 Compress-Archive -Force -DestinationPath $zip -Path "$out\ScrapBridge.dll","$out\LethalSDK.dll",
     "$PSScriptRoot\manifest.json","$PSScriptRoot\icon.png","$PSScriptRoot\..\README.md","$PSScriptRoot\..\LICENSE"
 Write-Host "Thunderstore package: $zip"
